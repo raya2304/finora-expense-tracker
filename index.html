@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finora - Expense Tracker</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body class="bg-[#F7F4EE] text-[#29251F] min-h-screen">
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="bg-[#3F3025] text-white">
+
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+            <div class="h-20 flex items-center justify-between">
+
+                <!-- Logo -->
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11 rounded-xl bg-[#EFE7DA] text-[#6B4F3A] flex items-center justify-center text-xl font-bold">
+                        ₹
+                    </div>
+
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wide">
+                            Finora
+                        </h1>
+
+                        <p class="text-xs text-[#D8CFC3]">
+                            Personal Finance
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- User -->
+
+                <div class="flex items-center gap-3">
+
+                    <div class="hidden sm:block text-right">
+
+                        <p class="text-sm font-medium">
+                            Welcome back
+                        </p>
+
+                        <p class="text-xs text-[#CFC3B7]">
+                            Manage your finances
+                        </p>
+
+                    </div>
+
+                    <div class="w-10 h-10 rounded-full bg-[#557A5A] flex items-center justify-center font-bold">
+                        A
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+
+
+        <!-- PAGE HEADER -->
+
+        <section class="mb-8">
+
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+
+                <div>
+
+                    <p class="text-[#6B4F3A] text-sm font-semibold uppercase tracking-wider mb-2">
+                        Dashboard
+                    </p>
+
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#29251F]">
+                        Financial Overview
+                    </h2>
+
+                    <p class="text-[#756D63] mt-2">
+                        Keep track of your income and expenses in one place.
+                    </p>
+
+                </div>
+
+
+                <button
+                    onclick="openModal()"
+                    class="bg-[#6B4F3A] hover:bg-[#58402F] text-white px-5 py-3 rounded-xl font-semibold transition flex items-center justify-center gap-2">
+
+                    <span class="text-xl">+</span>
+
+                    Add Transaction
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SUMMARY CARDS
+        ========================== -->
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+
+
+            <!-- BALANCE -->
+
+            <div class="bg-[#3F3025] text-white rounded-2xl p-6 shadow-sm">
+
+                <div class="flex justify-between items-start">
+
+                    <div>
+
+                        <p class="text-[#D8CFC3] text-sm">
+                            Total Balance
+                        </p>
+
+                        <h3
+                            id="balance"
+                            class="text-3xl font-bold mt-3">
+                            ₹0
+                        </h3>
+
+                    </div>
+
+                    <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-lg">
+                        ₹
+                    </div>
+
+                </div>
+
+                <p class="text-xs text-[#CFC3B7] mt-5">
+                    Current available balance
+                </p>
+
+            </div>
+
+
+
+            <!-- INCOME -->
+
+            <div class="bg-white border border-[#E5DED3] rounded-2xl p-6 shadow-sm">
+
+                <div class="flex justify-between items-start">
+
+                    <div>
+
+                        <p class="text-[#756D63] text-sm">
+                            Total Income
+                        </p>
+
+                        <h3
+                            id="income"
+                            class="text-3xl font-bold mt-3 text-[#557A5A]">
+                            ₹0
+                        </h3>
+
+                    </div>
+
+                    <div class="w-11 h-11 rounded-xl bg-[#E7EFE5] text-[#557A5A] flex items-center justify-center">
+                        ↑
+                    </div>
+
+                </div>
+
+                <p class="text-xs text-[#968D82] mt-5">
+                    Total money received
+                </p>
+
+            </div>
+
+
+
+            <!-- EXPENSE -->
+
+            <div class="bg-white border border-[#E5DED3] rounded-2xl p-6 shadow-sm">
+
+                <div class="flex justify-between items-start">
+
+                    <div>
+
+                        <p class="text-[#756D63] text-sm">
+                            Total Expenses
+                        </p>
+
+                        <h3
+                            id="expense"
+                            class="text-3xl font-bold mt-3 text-[#A65D4A]">
+                            ₹0
+                        </h3>
+
+                    </div>
+
+                    <div class="w-11 h-11 rounded-xl bg-[#F4E4DF] text-[#A65D4A] flex items-center justify-center">
+                        ↓
+                    </div>
+
+                </div>
+
+                <p class="text-xs text-[#968D82] mt-5">
+                    Total money spent
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SEARCH
+        ========================== -->
+
+        <section class="bg-white border border-[#E5DED3] rounded-2xl p-5 mb-6">
+
+            <div class="flex flex-col md:flex-row gap-3">
+
+                <!-- Search -->
+
+                <div class="relative flex-1">
+
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#968D82]">
+                        🔍
+                    </span>
+
+                    <input
+                        id="search"
+                        type="text"
+                        placeholder="Search transactions..."
+                        class="w-full border border-[#E5DED3] rounded-xl pl-11 pr-4 py-3 outline-none focus:border-[#6B4F3A] bg-[#FCFAF7]"
+                    >
+
+                </div>
+
+
+                <!-- Filter -->
+
+                <select
+                    id="filter"
+                    class="border border-[#E5DED3] rounded-xl px-4 py-3 outline-none focus:border-[#6B4F3A] bg-[#FCFAF7]">
+
+                    <option value="all">
+                        All Transactions
+                    </option>
+
+                    <option value="income">
+                        Income
+                    </option>
+
+                    <option value="expense">
+                        Expenses
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+
+            <!-- TRANSACTIONS -->
+
+            <div class="lg:col-span-2 bg-white border border-[#E5DED3] rounded-2xl overflow-hidden shadow-sm">
+
+
+                <!-- Header -->
+
+                <div class="p-6 border-b border-[#E5DED3]">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+
+                            <h3 class="text-lg font-bold">
+                                Recent Transactions
+                            </h3>
+
+                            <p class="text-sm text-[#8A8177] mt-1">
+                                Your latest financial activity
+                            </p>
+
+                        </div>
+
+                        <span class="text-2xl">
+                            📋
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Table -->
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full">
+
+                        <thead class="bg-[#FAF8F4]">
+
+                            <tr class="text-left text-xs uppercase tracking-wider text-[#8A8177]">
+
+                                <th class="px-6 py-4">
+                                    Transaction
+                                </th>
+
+                                <th class="px-6 py-4">
+                                    Category
+                                </th>
+
+                                <th class="px-6 py-4">
+                                    Amount
+                                </th>
+
+                                <th class="px-6 py-4">
+                                    Date
+                                </th>
+
+                                <th class="px-6 py-4">
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="transactionList">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 SPENDING SUMMARY
+            ========================== -->
+
+            <div class="bg-white border border-[#E5DED3] rounded-2xl p-6 shadow-sm">
+
+                <div class="flex justify-between items-start mb-7">
+
+                    <div>
+
+                        <h3 class="text-lg font-bold">
+                            Spending Summary
+                        </h3>
+
+                        <p class="text-sm text-[#8A8177] mt-1">
+                            Your expense categories
+                        </p>
+
+                    </div>
+
+                    <span class="text-2xl">
+                        📊
+                    </span>
+
+                </div>
+
+
+
+                <!-- FOOD -->
+
+                <div class="mb-6">
+
+                    <div class="flex justify-between mb-2 text-sm">
+
+                        <span class="font-medium">
+                            Food
+                        </span>
+
+                        <span
+                            id="foodPercent"
+                            class="text-[#8A8177]">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="h-2 bg-[#EEE9E1] rounded-full">
+
+                        <div
+                            id="foodBar"
+                            class="h-2 bg-[#C28A55] rounded-full"
+                            style="width: 0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SHOPPING -->
+
+                <div class="mb-6">
+
+                    <div class="flex justify-between mb-2 text-sm">
+
+                        <span class="font-medium">
+                            Shopping
+                        </span>
+
+                        <span
+                            id="shoppingPercent"
+                            class="text-[#8A8177]">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="h-2 bg-[#EEE9E1] rounded-full">
+
+                        <div
+                            id="shoppingBar"
+                            class="h-2 bg-[#8A6A55] rounded-full"
+                            style="width: 0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TRAVEL -->
+
+                <div class="mb-6">
+
+                    <div class="flex justify-between mb-2 text-sm">
+
+                        <span class="font-medium">
+                            Travel
+                        </span>
+
+                        <span
+                            id="travelPercent"
+                            class="text-[#8A8177]">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="h-2 bg-[#EEE9E1] rounded-full">
+
+                        <div
+                            id="travelBar"
+                            class="h-2 bg-[#6B8F71] rounded-full"
+                            style="width: 0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BILLS -->
+
+                <div>
+
+                    <div class="flex justify-between mb-2 text-sm">
+
+                        <span class="font-medium">
+                            Bills
+                        </span>
+
+                        <span
+                            id="billsPercent"
+                            class="text-[#8A8177]">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="h-2 bg-[#EEE9E1] rounded-full">
+
+                        <div
+                            id="billsBar"
+                            class="h-2 bg-[#A65D4A] rounded-full"
+                            style="width: 0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Tip -->
+
+                <div class="mt-8 bg-[#F3F0E8] border border-[#E5DED3] rounded-xl p-4">
+
+                    <p class="text-sm font-semibold text-[#6B4F3A]">
+                        💡 Money Tip
+                    </p>
+
+                    <p class="text-xs text-[#756D63] mt-2 leading-relaxed">
+                        Try to keep your monthly expenses below your income
+                        and build a regular savings habit.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         ADD TRANSACTION MODAL
+    ========================== -->
+
+    <div
+        id="modal"
+        class="fixed inset-0 bg-[#29251F]/60 backdrop-blur-sm hidden items-center justify-center p-5 z-50">
+
+
+        <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-[#E5DED3]">
+
+
+            <!-- Modal Header -->
+
+            <div class="flex items-center justify-between p-6 border-b border-[#E5DED3]">
+
+                <div>
+
+                    <h3 class="text-xl font-bold">
+                        Add Transaction
+                    </h3>
+
+                    <p class="text-sm text-[#8A8177] mt-1">
+                        Record your income or expense
+                    </p>
+
+                </div>
+
+                <button
+                    onclick="closeModal()"
+                    class="text-[#8A8177] hover:text-[#29251F] text-2xl">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Form -->
+
+            <form
+                id="transactionForm"
+                class="p-6 space-y-5">
+
+
+                <!-- Description -->
+
+                <div>
+
+                    <label class="text-sm font-medium">
+                        Description
+                    </label>
+
+                    <input
+                        id="description"
+                        type="text"
+                        placeholder="Example: Monthly salary"
+                        required
+                        class="w-full mt-2 border border-[#E5DED3] bg-[#FCFAF7] rounded-xl px-4 py-3 outline-none focus:border-[#6B4F3A]"
+                    >
+
+                </div>
+
+
+
+                <!-- Amount -->
+
+                <div>
+
+                    <label class="text-sm font-medium">
+                        Amount
+                    </label>
+
+                    <input
+                        id="amount"
+                        type="number"
+                        min="1"
+                        placeholder="₹ 0"
+                        required
+                        class="w-full mt-2 border border-[#E5DED3] bg-[#FCFAF7] rounded-xl px-4 py-3 outline-none focus:border-[#6B4F3A]"
+                    >
+
+                </div>
+
+
+
+                <!-- Type and Category -->
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+
+                    <div>
+
+                        <label class="text-sm font-medium">
+                            Type
+                        </label>
+
+                        <select
+                            id="type"
+                            class="w-full mt-2 border border-[#E5DED3] bg-[#FCFAF7] rounded-xl px-4 py-3 outline-none focus:border-[#6B4F3A]">
+
+                            <option value="income">
+                                Income
+                            </option>
+
+                            <option value="expense">
+                                Expense
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <label class="text-sm font-medium">
+                            Category
+                        </label>
+
+                        <select
+                            id="category"
+                            class="w-full mt-2 border border-[#E5DED3] bg-[#FCFAF7] rounded-xl px-4 py-3 outline-none focus:border-[#6B4F3A]">
+
+                            <option value="Salary">
+                                Salary
+                            </option>
+
+                            <option value="Food">
+                                Food
+                            </option>
+
+                            <option value="Shopping">
+                                Shopping
+                            </option>
+
+                            <option value="Travel">
+                                Travel
+                            </option>
+
+                            <option value="Bills">
+                                Bills
+                            </option>
+
+                            <option value="Entertainment">
+                                Entertainment
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Date -->
+
+                <div>
+
+                    <label class="text-sm font-medium">
+                        Date
+                    </label>
+
+                    <input
+                        id="date"
+                        type="date"
+                        required
+                        class="w-full mt-2 border border-[#E5DED3] bg-[#FCFAF7] rounded-xl px-4 py-3 outline-none focus:border-[#6B4F3A]"
+                    >
+
+                </div>
+
+
+
+                <!-- Buttons -->
+
+                <div class="flex gap-3 pt-2">
+
+                    <button
+                        type="button"
+                        onclick="closeModal()"
+                        class="flex-1 border border-[#DCD4C8] text-[#6B4F3A] rounded-xl py-3 font-semibold hover:bg-[#F7F4EE]">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="flex-1 bg-[#6B4F3A] text-white rounded-xl py-3 font-semibold hover:bg-[#58402F] transition">
+
+                        Add Transaction
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+
+        // Get saved transactions
+
+        let transactions =
+            JSON.parse(localStorage.getItem("finoraTransactions")) || [];
+
+
+
+        // Elements
+
+        const form =
+            document.getElementById("transactionForm");
+
+        const description =
+            document.getElementById("description");
+
+        const amount =
+            document.getElementById("amount");
+
+        const type =
+            document.getElementById("type");
+
+        const category =
+            document.getElementById("category");
+
+        const date =
+            document.getElementById("date");
+
+        const search =
+            document.getElementById("search");
+
+        const filter =
+            document.getElementById("filter");
+
+        const transactionList =
+            document.getElementById("transactionList");
+
+
+
+        // =========================
+        // MODAL
+        // =========================
+
+        function openModal() {
+
+            document
+                .getElementById("modal")
+                .classList.remove("hidden");
+
+            document
+                .getElementById("modal")
+                .classList.add("flex");
+
+        }
+
+
+        function closeModal() {
+
+            document
+                .getElementById("modal")
+                .classList.add("hidden");
+
+            document
+                .getElementById("modal")
+                .classList.remove("flex");
+
+        }
+
+
+
+        // =========================
+        // SAVE DATA
+        // =========================
+
+        function saveData() {
+
+            localStorage.setItem(
+                "finoraTransactions",
+                JSON.stringify(transactions)
+            );
+
+        }
+
+
+
+        // =========================
+        // FORMAT MONEY
+        // =========================
+
+        function formatMoney(value) {
+
+            return "₹" +
+                value.toLocaleString("en-IN");
+
+        }
+
+
+
+        // =========================
+        // ADD TRANSACTION
+        // =========================
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            const newTransaction = {
+
+                id: Date.now(),
+
+                description:
+                    description.value.trim(),
+
+                amount:
+                    Number(amount.value),
+
+                type:
+                    type.value,
+
+                category:
+                    category.value,
+
+                date:
+                    date.value
+
+            };
+
+
+            transactions.push(newTransaction);
+
+
+            saveData();
+
+            renderTransactions();
+
+            updateSummary();
+
+            updateSpending();
+
+
+            form.reset();
+
+
+            setToday();
+
+
+            closeModal();
+
+        });
+
+
+
+        // =========================
+        // DISPLAY TRANSACTIONS
+        // =========================
+
+        function renderTransactions() {
+
+            transactionList.innerHTML = "";
+
+
+            const searchValue =
+                search.value.toLowerCase();
+
+
+            const filterValue =
+                filter.value;
+
+
+            const filteredTransactions =
+                transactions.filter(function(transaction) {
+
+                    const matchesSearch =
+                        transaction.description
+                            .toLowerCase()
+                            .includes(searchValue);
+
+
+                    const matchesFilter =
+                        filterValue === "all" ||
+                        transaction.type === filterValue;
+
+
+                    return matchesSearch && matchesFilter;
+
+                });
+
+
+            if (filteredTransactions.length === 0) {
+
+                transactionList.innerHTML = `
+
+                    <tr>
+
+                        <td colspan="5" class="px-6 py-14 text-center">
+
+                            <div class="text-4xl mb-3">
+                                🧾
+                            </div>
+
+                            <p class="font-semibold text-[#29251F]">
+                                No transactions found
+                            </p>
+
+                            <p class="text-sm text-[#8A8177] mt-1">
+                                Add your first transaction to get started.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+
+            }
+
+
+
+            filteredTransactions
+                .slice()
+                .reverse()
+                .forEach(function(transaction) {
+
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    row.className =
+                        "border-t border-[#EEE9E1] hover:bg-[#FCFAF7] transition";
+
+
+                    const isIncome =
+                        transaction.type === "income";
+
+
+                    const amountColor =
+                        isIncome
+                            ? "text-[#557A5A]"
+                            : "text-[#A65D4A]";
+
+
+                    const sign =
+                        isIncome ? "+" : "-";
+
+
+                    const icon =
+                        isIncome ? "↑" : "↓";
+
+
+                    const iconBg =
+                        isIncome
+                            ? "bg-[#E7EFE5] text-[#557A5A]"
+                            : "bg-[#F4E4DF] text-[#A65D4A]";
+
+
+                    row.innerHTML = `
+
+                        <td class="px-6 py-5">
+
+                            <div class="flex items-center gap-3">
+
+                                <div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center font-bold">
+
+                                    ${icon}
+
+                                </div>
+
+
+                                <div>
+
+                                    <p class="font-semibold text-sm">
+                                        ${transaction.description}
+                                    </p>
+
+                                    <p class="text-xs text-[#968D82]">
+                                        ${isIncome ? "Income" : "Expense"}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td class="px-6 py-5">
+
+                            <span class="text-xs px-3 py-1.5 rounded-full bg-[#F3F0E8] text-[#6B4F3A]">
+
+                                ${transaction.category}
+
+                            </span>
+
+                        </td>
+
+
+                        <td class="px-6 py-5 font-semibold ${amountColor}">
+
+                            ${sign}${formatMoney(transaction.amount)}
+
+                        </td>
+
+
+                        <td class="px-6 py-5 text-sm text-[#8A8177]">
+
+                            ${transaction.date}
+
+                        </td>
+
+
+                        <td class="px-6 py-5">
+
+                            <button
+                                onclick="deleteTransaction(${transaction.id})"
+                                class="text-[#968D82] hover:text-[#A65D4A] transition">
+
+                                🗑️
+
+                            </button>
+
+                        </td>
+
+                    `;
+
+
+                    transactionList.appendChild(row);
+
+                });
+
+        }
+
+
+
+        // =========================
+        // DELETE TRANSACTION
+        // =========================
+
+        function deleteTransaction(id) {
+
+            transactions =
+                transactions.filter(function(transaction) {
+
+                    return transaction.id !== id;
+
+                });
+
+
+            saveData();
+
+            renderTransactions();
+
+            updateSummary();
+
+            updateSpending();
+
+        }
+
+
+
+        // =========================
+        // UPDATE SUMMARY
+        // =========================
+
+        function updateSummary() {
+
+            let totalIncome = 0;
+
+            let totalExpense = 0;
+
+
+            transactions.forEach(function(transaction) {
+
+                if (transaction.type === "income") {
+
+                    totalIncome += transaction.amount;
+
+                }
+                else {
+
+                    totalExpense += transaction.amount;
+
+                }
+
+            });
+
+
+            const totalBalance =
+                totalIncome - totalExpense;
+
+
+            document.getElementById("balance")
+                .textContent =
+                formatMoney(totalBalance);
+
+
+            document.getElementById("income")
+                .textContent =
+                formatMoney(totalIncome);
+
+
+            document.getElementById("expense")
+                .textContent =
+                formatMoney(totalExpense);
+
+        }
+
+
+
+        // =========================
+        // SPENDING SUMMARY
+        // =========================
+
+        function updateSpending() {
+
+            const categories = {
+
+                Food: 0,
+
+                Shopping: 0,
+
+                Travel: 0,
+
+                Bills: 0
+
+            };
+
+
+            let totalExpense = 0;
+
+
+            transactions.forEach(function(transaction) {
+
+                if (transaction.type === "expense") {
+
+                    totalExpense += transaction.amount;
+
+
+                    if (
+                        categories.hasOwnProperty(
+                            transaction.category
+                        )
+                    ) {
+
+                        categories[
+                            transaction.category
+                        ] += transaction.amount;
+
+                    }
+
+                }
+
+            });
+
+
+            Object.keys(categories).forEach(function(categoryName) {
+
+
+                const value =
+                    categories[categoryName];
+
+
+                let percentage = 0;
+
+
+                if (totalExpense > 0) {
+
+                    percentage =
+                        Math.round(
+                            (value / totalExpense) * 100
+                        );
+
+                }
+
+
+                const id =
+                    categoryName.toLowerCase();
+
+
+                const percentElement =
+                    document.getElementById(
+                        id + "Percent"
+                    );
+
+
+                const barElement =
+                    document.getElementById(
+                        id + "Bar"
+                    );
+
+
+                if (percentElement) {
+
+                    percentElement.textContent =
+                        percentage + "%";
+
+                }
+
+
+                if (barElement) {
+
+                    barElement.style.width =
+                        percentage + "%";
+
+                }
+
+            });
+
+        }
+
+
+
+        // =========================
+        // SEARCH
+        // =========================
+
+        search.addEventListener(
+            "input",
+            renderTransactions
+        );
+
+
+
+        // =========================
+        // FILTER
+        // =========================
+
+        filter.addEventListener(
+            "change",
+            renderTransactions
+        );
+
+
+
+        // =========================
+        // TODAY'S DATE
+        // =========================
+
+        function setToday() {
+
+            date.value =
+                new Date()
+                    .toISOString()
+                    .split("T")[0];
+
+        }
+
+
+
+        // =========================
+        // INITIAL LOAD
+        // =========================
+
+        setToday();
+
+        renderTransactions();
+
+        updateSummary();
+
+        updateSpending();
+
+
+    </script>
+
+</body>
+
+</html>
